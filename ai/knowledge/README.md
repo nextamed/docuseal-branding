@@ -19,6 +19,15 @@ Tag und kein belegter Vorgängerstand. Für künftige Betriebsänderungen vorher
 Digest festhalten und Datenkompatibilität prüfen. Beleg: README, Abschnitt Rollback;
 Dockerfile pinnt demgegenüber einen konkreten Upstream. Keine Live-Rücknahme getestet.
 
+## Entscheidung · 2026-12-08 · Widerruf-Link (§ 356a BGB)
+
+Link „Vertrag widerrufen“ auf allen Empfängerseiten und in der Dokumenten-Mail, Ziel
+https://okorn.biz/widerruf (WordPress-Erweiterung okorn-widerruf, Speicherung, Bestätigung und
+Zuordnung dort). Bewusst ohne Override von layouts/form und layouts/plain, weil diese sich
+zwischen 3.2.4 und 3.3.1 ändern; stattdessen die schon überschriebenen Logo-Partials und das
+upstream leere submissions/_preview_tags. Vertragsnummer OKV-<Vorgangs-ID> in Link und Mail.
+Beleg: tests/widerruf.test.mjs, Render-Test im Wegwerf-Container auf clserve1 (siehe PR).
+
 ## Offene Nachweise
 
 Rails-Integration, visuelle Empfängeroberflächen und Wiederherstellung bei einem

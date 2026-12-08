@@ -24,6 +24,8 @@ DocuSeal OSS wird unveraendert als Basis-Image verwendet. Die Version ist im Doc
    3. **API-Metadata** `payment_notice` am Submitter (setzt ok_manage bei `requiresPaymentNotice=true`, Feature 023) → Standard-Text.
 
    Vorgaenge ohne Trigger bleiben unveraendert. Hintergrund: Embedded Components sind bei selfhosted DocuSeal Pro-only; dieses Override patcht stattdessen die OSS-Hosted-Form. Details: ok_manage-Spec `023-docuseal-signing-slice`.
+8. **Widerruf-Link nach § 356a BGB** (`shared/_okorn_widerruf.html.erb`) — Link „Vertrag widerrufen“ zur zentralen Widerrufsfunktion `https://okorn.biz/widerruf` (WordPress-Erweiterung `okorn-widerruf` auf okorn.biz, siehe hosting-ops). Ohne Layout-Override eingebunden: in `start_form/_docuseal_logo` (Start-, Abschluss-, Abgelaufen-, Abgelehnt- und Bestätigungsseiten), `submit_form/_docuseal_logo` (Signaturseite) und `submissions/_preview_tags` (öffentliche Dokumentansicht aus der Mail; upstream ein leeres Partial). Pro Seite höchstens einmal. Ist der Vorgang bekannt, hängt der Link `?vertrag=OKV-<Vorgangs-ID>` an; die Widerrufsseite belegt damit die Vertragsnummer vor und ordnet zu. `target=_blank`, `rel=noopener noreferrer`, damit der Signatur-Slug nicht als Referrer abfließt. Ziel per ENV `OKORN_WIDERRUF_URL` änderbar.
+9. **Vertragsnummer und Widerruf-Link in der Dokumenten-Mail** (`submitter_mailer/documents_copy_email.html.erb`, Full-File-Override, Upstream-Teil byte-identisch zu 3.2.4 und 3.3.1, per Test über SHA-256 geprüft; dazu `submitter_mailer/_okorn_widerruf.html.erb`) — hängt an jede Mail mit dem unterschriebenen Dokument „Ihre Vertragsnummer: OKV-<ID>“ und den Link an, egal ob der Mailtext aus den Konto- oder den Vorlageneinstellungen kommt. Mail-Layout und Attribution bleiben unverändert.
 
 **Explizit NICHT geaendert** (Lizenz-Compliance, AGPLv3 + Section 7(b) Attribution):
 
@@ -68,6 +70,8 @@ Beim ersten Push erstellt GHCR das Package als **private**. Damit Coolify ohne P
    - `app/views/layouts/_head_tags.html.erb` + `app/views/shared/_meta.html.erb` — kleine Overrides; bei Upstream-Bumps gegen neue Meta-/Title-Logik diffen.
    - `app/views/shared/_title.html.erb` — Mini-Override (Logo + Schriftzug).
    - `app/views/templates/edit.html.erb` + `app/views/templates_preview/show.html.erb` — **Full-File-Overrides!** Bei jedem Upstream-Bump frisch vom neuen Tag ziehen und den `OKorn-Override`-Style-Block wieder anhaengen; `template_builder/builder.vue` muss weiterhin `<a href="/"><Logo/></a>` rendern.
+   - `app/views/start_form/_banner.html.erb`, `app/views/submit_form/_banner.html.erb` — rendern sie weiterhin die beiden `_docuseal_logo`-Partials? Sonst fehlt der Widerruf-Link auf Start- und Signaturseiten. `app/views/submissions/_preview_tags.html.erb` — upstream weiterhin leer und in `submissions/show` (is_preview) sowie `submissions_preview/completed` gerendert?
+   - `app/views/submitter_mailer/documents_copy_email.html.erb` — **Full-File-Override!** Upstream-Teil (erste 13 Zeilen) vom neuen Tag übernehmen, OKorn-Block am Ende behalten; der SHA-256 in `tests/widerruf.test.mjs` schlägt bei Abweichung an.
    - Favicons/Logo: alle Dateien in `overrides/public/` werden aus `branding-source/okorn-logo-element.jpg` generiert (transparent via ImageMagick `-fuzz 12% -transparent white -trim`); `favicon.svg` traegt das PNG als eingebettete data-URI (externe Referenzen sind in SVG-Favicons blockiert).
 3. Falls Pfade umbenannt: Override-File-Namen im `overrides/`-Tree mitziehen.
 4. **PR mergen** -> GH-Action baut neues Image -> Renovate-Branch geschlossen.

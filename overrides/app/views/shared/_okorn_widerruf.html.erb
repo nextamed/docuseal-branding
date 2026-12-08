@@ -1,0 +1,31 @@
+<%# OKorn-Ergaenzung (github.com/nextamed/docuseal-branding): Link „Vertrag widerrufen"
+    zur zentralen Widerrufsfunktion nach § 356a BGB auf https://okorn.biz/widerruf.
+
+    Eingebunden ueber bereits vorhandene bzw. leere Upstream-Partials, ohne Layout-Override:
+      - start_form/_docuseal_logo   (Start-, Abschluss-, Abgelaufen-, Abgelehnt-Seiten)
+      - submit_form/_docuseal_logo  (Signaturseite /s/<slug>)
+      - submissions/_preview_tags   (oeffentliche Dokumentansicht aus der Mail, upstream leer)
+    Wird pro Seitenaufruf hoechstens einmal ausgegeben. Ist der Vorgang bekannt, traegt der
+    Link die Vertragsnummer OKV-<Vorgangs-ID> als Vorbelegung. Ziel-URL per ENV
+    OKORN_WIDERRUF_URL aenderbar. Oeffnet in neuem Tab, ohne Referrer (Signatur-Slug bleibt hier). %>
+<% unless @okorn_widerruf_ausgegeben %>
+  <% @okorn_widerruf_ausgegeben = true %>
+  <%
+    okorn_widerruf_vorgang =
+      begin
+        if defined?(@submission) && @submission.is_a?(Submission) && @submission.persisted?
+          @submission.id
+        elsif defined?(@submitter) && @submitter.is_a?(Submitter) && @submitter.persisted?
+          @submitter.submission_id
+        end
+      rescue StandardError
+        nil
+      end
+    okorn_widerruf_url = ENV.fetch('OKORN_WIDERRUF_URL', 'https://okorn.biz/widerruf')
+    okorn_widerruf_url = "#{okorn_widerruf_url}?vertrag=OKV-#{okorn_widerruf_vorgang.to_i}" if okorn_widerruf_vorgang.present?
+  %>
+  <div id="okorn_widerruf" lang="de" style="text-align: center; font-size: 14px; line-height: 1.5; color: #4b4b4b; margin: 6px auto 2px; max-width: 640px; padding: 0 8px;">
+    <span style="display: inline-block; margin: 2px 4px;">Sie möchten einen online geschlossenen Vertrag widerrufen?</span>
+    <a href="<%= okorn_widerruf_url %>" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin: 2px 4px; background: #bd9432; color: #111111; font-weight: 700; border-radius: 6px; padding: 5px 14px; text-decoration: none; white-space: nowrap;">Vertrag widerrufen</a>
+  </div>
+<% end %>

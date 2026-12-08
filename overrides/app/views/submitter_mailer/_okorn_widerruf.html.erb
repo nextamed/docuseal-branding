@@ -1,0 +1,8 @@
+<%# OKorn-Ergaenzung: Vertragsnummer und Widerruf-Link in der Mail mit dem unterschriebenen
+    Dokument. Vertragsnummer = OKV-<Vorgangs-ID>, die okorn.biz/widerruf zur Zuordnung nutzt. %>
+<% okorn_vertragsnummer = "OKV-#{submitter.submission_id.to_i}" %>
+<% okorn_widerruf_url = "#{ENV.fetch('OKORN_WIDERRUF_URL', 'https://okorn.biz/widerruf')}?vertrag=#{okorn_vertragsnummer}" %>
+<p style="margin-top: 24px; padding-top: 12px; border-top: 1px solid #e5e5e5;">
+  Ihre Vertragsnummer: <strong><%= okorn_vertragsnummer %></strong><br>
+  Steht Ihnen für diesen Vertrag ein Widerrufsrecht zu, können Sie den Widerruf online erklären: <a href="<%= okorn_widerruf_url %>">Vertrag widerrufen</a>
+</p>

@@ -1,0 +1,18 @@
+<% if @body.present? %>
+  <%= render 'custom_content', content: @body, submitter: @submitter, sig: @sig %>
+<% else %>
+  <p><%= t('hi_there') %>,</p>
+  <p><%= t('please_check_the_copy_of_your_name_in_the_email_attachments', name: @submitter.submission.name || @submitter.submission.template&.name) %>
+  <p><%= t('alternatively_you_can_review_and_download_your_copy_using_the_link_below') %></p>
+  <p>
+    <%= link_to @submitter.submission.name || @submitter.submission.template&.name, submissions_preview_url(@submitter.submission.slug, { sig: @sig, host: @custom_domain || ENV.fetch('EMAIL_HOST', Docuseal.default_url_options[:host]) }.compact) %>
+  </p>
+  <p>
+  <%= t('thanks') %>,<br><%= @current_account.name %>
+  </p>
+<% end %>
+<%# OKorn-Override (github.com/nextamed/docuseal-branding): Basis Upstream 3.2.4 (in 3.3.1
+    unveraendert), Upstream-Teil oben byte-identisch. Angehaengt: Vertragsnummer und Link zur
+    Widerrufsfunktion nach § 356a BGB, fuer alle Vorlagen zentral, unabhaengig davon, ob der
+    Mailtext aus den Konto- oder den Vorlageneinstellungen kommt. %>
+<%= render 'submitter_mailer/okorn_widerruf', submitter: @submitter %>

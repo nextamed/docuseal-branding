@@ -70,3 +70,6 @@ test('overlay keeps attribution implementation upstream and pins the base versio
   assert.match(docker, /^ARG DOCUSEAL_VERSION=\d+\.\d+\.\d+$/m);
   assert.match(docker, /AGPL-3\.0-or-later/);
 });
+
+// Widerruf-Link nach § 356a BGB (eigene Datei, damit Upstream-Bumps hier nicht kollidieren).
+import './widerruf.test.mjs';
