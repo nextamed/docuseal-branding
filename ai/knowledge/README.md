@@ -31,6 +31,15 @@ oder _powered_by; stattdessen je eine angehängte Zeile an drei upstream-gleiche
 Gleichzeitig logo.png mit echtem Alphakanal, weil der weiße Kasten auf dem DocuSeal-Hintergrund
 auffiel. Beleg: tests/widerruf.test.mjs, Render-Test im Wegwerf-Container auf clserve1 (siehe PR #10).
 
+Nachtrag 09.12.: Sebi wollte die Attribution heller, ganz unten oder weg. Weg geht nicht
+(LICENSE_ADDITIONAL_TERMS: Attribution in interaktiven Oberflächen behalten; nur DocuSeal Pro
+erlaubt White-Label). Jetzt steht der Widerruf-Link zuerst, darunter die unveränderte Attribution
+in einem Wrapper mit 12 px und Deckkraft 0,6. Der Link selbst ist nicht mehr gedämpft, sondern
+OKorn-Gold mit Rahmen: § 356a Abs. 1 S. 3 BGB verlangt „hervorgehoben platziert“, und der vzbv hat
+im Oktober 2026 einen grauen Footer-Link „Vertrag widerrufen“ abgemahnt. Footer bleibt zulässig,
+wenn der Link sich farblich klar abhebt (IHK-Merkblatt, BT-Drs. 21/1856 S. 37). Keine Rechtsberatung,
+sondern Stand der veröffentlichten Hinweise.
+
 ## Offene Nachweise
 
 Rails-Integration, visuelle Empfängeroberflächen und Wiederherstellung bei einem
