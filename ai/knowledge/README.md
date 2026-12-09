@@ -19,14 +19,17 @@ Tag und kein belegter Vorgängerstand. Für künftige Betriebsänderungen vorher
 Digest festhalten und Datenkompatibilität prüfen. Beleg: README, Abschnitt Rollback;
 Dockerfile pinnt demgegenüber einen konkreten Upstream. Keine Live-Rücknahme getestet.
 
-## Entscheidung · 2026-12-08 · Widerruf-Link (§ 356a BGB)
+## Entscheidung · 2026-12-08/09 · Widerruf-Link (§ 356a BGB)
 
-Link „Vertrag widerrufen“ auf allen Empfängerseiten und in der Dokumenten-Mail, Ziel
-https://okorn.biz/widerruf (WordPress-Erweiterung okorn-widerruf, Speicherung, Bestätigung und
-Zuordnung dort). Bewusst ohne Override von layouts/form und layouts/plain, weil diese sich
-zwischen 3.2.4 und 3.3.1 ändern; stattdessen die schon überschriebenen Logo-Partials und das
-upstream leere submissions/_preview_tags. Vertragsnummer OKV-<Vorgangs-ID> in Link und Mail.
-Beleg: tests/widerruf.test.mjs, Render-Test im Wegwerf-Container auf clserve1 (siehe PR).
+Link „Vertrag widerrufen“ zur Widerrufsfunktion https://okorn.biz/widerruf (WordPress-Erweiterung
+okorn-widerruf, Speicherung, Bestätigung und Zuordnung dort) und Vertragsnummer OKV-<Vorgangs-ID>
+in der Dokumenten-Mail. Erste Fassung als Hinweiszeile mit goldenem Knopf unter dem Logo; Sebi am
+09.12.: „viel zu deutlich, viel zu hässlich. Das muss in den Footer und das muss kleiner.“ Seitdem
+kleiner Link unter der Attribution auf Signatur- und Abschlussseiten. Bewusst kein Override von
+layouts/form und layouts/plain (ändern sich zwischen 3.2.4 und 3.3.1) und keiner von _attribution
+oder _powered_by; stattdessen je eine angehängte Zeile an drei upstream-gleiche completed-Views.
+Gleichzeitig logo.png mit echtem Alphakanal, weil der weiße Kasten auf dem DocuSeal-Hintergrund
+auffiel. Beleg: tests/widerruf.test.mjs, Render-Test im Wegwerf-Container auf clserve1 (siehe PR #10).
 
 ## Offene Nachweise
 
