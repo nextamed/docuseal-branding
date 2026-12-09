@@ -24,6 +24,11 @@ const withOkornLines = {
   'submit_form/completed.html.erb': [55, 'f2abf7ffaaee0979409fc43d24ef544834575a473a2c0d4e179d2e279708f61a'],
   'submissions_preview/completed.html.erb': [44, '85a860257ee1a84855fcdc72f0b906e8fba998f8787535b83004715422222aed'],
   'start_form/completed.html.erb': [36, '7bf936c8738de91882139ae0fd5428fccbbfd9e92c74abf4633d8dbbfa8b52e1'],
+  'submit_form/awaiting.html.erb': [21, '04e045fffe4584c73a9b06b8003b504fb6280d89aeacc14440bd97b5e57a9dbd'],
+  'submit_form/declined.html.erb': [21, '5822e2b7fce08699e025641e20a6c60158abb5311304ed41853ab23d45cf55be'],
+  'submit_form/expired.html.erb': [21, '304dc2e743c503c9493ce6dcf915e89fdb73462d1fe9fd3b6c2f1c5073277757'],
+  'submit_form/delegated.html.erb': [21, '68b594d05c93d359a76a36ca320fff2bbc2de91818469f886e0594a318723e34'],
+  'submit_form/archived.html.erb': [21, '89f56cfc8e4b5f4cb2c571414a249f354079b4fa4dfc6ee29c3d0612dc71f69a'],
 };
 // Mail: Upstream-Teil am Anfang unverändert, OKorn-Block angehängt.
 const appended = {
@@ -56,6 +61,11 @@ test('footer: highlighted link first, untouched attribution below it, smaller an
   assert.match(read('submit_form/completed.html.erb'), footerPattern('@submitter.account'));
   assert.match(read('start_form/completed.html.erb'), footerPattern('@submitter.account'));
   assert.match(read('submissions_preview/completed.html.erb'), footerPattern('@submission.account'));
+  // Alle weiteren Zustände unter /s/<slug>: warten auf die andere Partei, abgelehnt, abgelaufen,
+  // weitergeleitet, archiviert. Gerade archiviert kann nach der Unterschrift kommen.
+  for (const state of ['awaiting', 'declined', 'expired', 'delegated', 'archived']) {
+    assert.match(read(`submit_form/${state}.html.erb`), footerPattern('@submitter.account'), state);
+  }
   for (const [rel, [lines, hash]] of Object.entries(withOkornLines)) {
     const upstream = read(rel).split('\n').filter(line => !/okorn/i.test(line));
     assert.equal(upstream.length, lines + 1, `${rel}: only okorn lines added`);

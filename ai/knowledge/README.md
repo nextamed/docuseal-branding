@@ -38,7 +38,9 @@ in einem Wrapper mit 12 px und Deckkraft 0,6. Der Link selbst ist nicht mehr ged
 OKorn-Gold mit Rahmen: § 356a Abs. 1 S. 3 BGB verlangt „hervorgehoben platziert“, und der vzbv hat
 im Oktober 2026 einen grauen Footer-Link „Vertrag widerrufen“ abgemahnt. Footer bleibt zulässig,
 wenn der Link sich farblich klar abhebt (IHK-Merkblatt, BT-Drs. 21/1856 S. 37). Keine Rechtsberatung,
-sondern Stand der veröffentlichten Hinweise.
+sondern Stand der veröffentlichten Hinweise. Am selben Tag ergänzt: Link auch auf den übrigen Seiten unter
+/s/<slug> (wartet auf die andere Partei, abgelehnt, abgelaufen, weitergeleitet, archiviert), weil Sebi
+ihn auf der Warteseite vermisste; archiviert kann ein Vorgang auch nach der Unterschrift werden.
 
 ## Offene Nachweise
 

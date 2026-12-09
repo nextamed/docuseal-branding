@@ -1,0 +1,25 @@
+<div class="max-w-md mx-auto px-2 mt-12 mb-4">
+  <div class="space-y-6 mx-auto">
+    <div class="space-y-6">
+      <div class="flex items-center justify-center">
+        <%= render 'start_form/banner' %>
+      </div>
+      <div class="flex items-center bg-base-200 rounded-xl p-4 mb-4">
+        <div class="flex items-center">
+          <div class="mr-3">
+            <%= svg_icon('writing_sign', class: 'w-10 h-10') %>
+          </div>
+          <div dir="auto">
+            <p class="text-lg font-bold mb-1"><%= @submitter.submission.name || @submitter.submission.template&.name %></p>
+            <p class="text-sm"><%= t('form_has_been_deleted_by_html', name: @submitter.account.name) %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.2.4 (in 3.3.1 unveraendert) byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
+<%= render 'shared/okorn_widerruf' %>
+<div class="okorn-attribution" style="font-size: 12px; opacity: 0.6; margin-top: 10px; margin-bottom: 16px;">
+<%= render 'shared/attribution', link_path: '/start', account: @submitter.account %>
+</div><%# /okorn-attribution %>
