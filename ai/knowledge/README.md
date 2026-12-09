@@ -42,6 +42,16 @@ sondern Stand der veröffentlichten Hinweise. Am selben Tag ergänzt: Link auch 
 /s/<slug> (wartet auf die andere Partei, abgelehnt, abgelaufen, weitergeleitet, archiviert), weil Sebi
 ihn auf der Warteseite vermisste; archiviert kann ein Vorgang auch nach der Unterschrift werden.
 
+## Ergebnis · 2026-12-09 · Widerruf-Link eingesetzt
+
+Auf Sebis Auftrag PR #10 gemergt (6b76343), Image `7c7e2da7ce88`
+(Digest `sha256:b99565e72443b5627ca17bcba5828bf87f953bb653a87d3a8f0fa11b9bcd96c3`), Service
+`yw44sccgksosw8oksgw4ws8k` am 09.12.2026 um 10:34 UTC per Coolify mit Pull neu gestartet. Vorher Sicherung und
+keine offenen Signaturen; danach healthy, Logo RGBA, Render-Probe der Warteseite im Produktivcontainer mit
+ungespeicherten Objekten: Link 1×, Attribution 1×. Vorgänger-Image als Tag `vor-widerruf-20261208`
+(`51ba7eb3b88b`) auf clserve1. Upstream blieb 3.2.4, keine Datenmigration. Echte Signatur und echte
+Dokumenten-Mail noch nicht beobachtet. Beleg: hosting-ops docs/evidence/2026-12-08-okorn-widerruf.md.
+
 ## Offene Nachweise
 
 Rails-Integration, visuelle Empfängeroberflächen und Wiederherstellung bei einem
