@@ -38,7 +38,7 @@ test('central partial is a small footer link with the required label', () => {
 
 test('footer link follows the untouched attribution on signing and completion pages', () => {
   const show = read('submit_form/show.html.erb');
-  assert.match(show, /render 'shared\/attribution', link_path: '\/start', account: @submitter\.account, with_style: false %>\n.*\n\s*<%= render 'shared\/okorn_widerruf' %>/);
+  assert.match(show, /render 'shared\/attribution', link_path: '\/start', account: @submitter\.account, with_style: false %>\n(?:.*\n){2}\s*<%= render 'shared\/okorn_widerruf', abstand_unten: 32 %>/);
   for (const [rel, [lines, hash]] of Object.entries(appended)) {
     const view = read(rel).split('\n');
     assert.equal(sha(view.slice(0, lines).join('\n') + '\n'), hash, `upstream part of ${rel} changed`);

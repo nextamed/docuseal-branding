@@ -21,7 +21,7 @@
     okorn_widerruf_url = ENV.fetch('OKORN_WIDERRUF_URL', 'https://okorn.biz/widerruf')
     okorn_widerruf_url = "#{okorn_widerruf_url}?vertrag=OKV-#{okorn_widerruf_vorgang.to_i}" if okorn_widerruf_vorgang.present?
   %>
-  <div id="okorn_widerruf" class="text-center px-2" lang="de" style="font-size: 13px; line-height: 1.4; margin-top: 4px; opacity: 0.75;">
+  <div id="okorn_widerruf" class="text-center px-2" lang="de" style="font-size: 13px; line-height: 1.4; margin-top: 4px; margin-bottom: <%= local_assigns.fetch(:abstand_unten, 0).to_i %>px; opacity: 0.75;">
     <a href="<%= okorn_widerruf_url %>" target="_blank" rel="noopener noreferrer" class="underline">Vertrag widerrufen</a>
   </div>
 <% end %>
