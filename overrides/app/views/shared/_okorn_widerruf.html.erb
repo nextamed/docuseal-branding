@@ -1,0 +1,29 @@
+<%# OKorn-Ergaenzung (github.com/nextamed/docuseal-branding): Link „Vertrag widerrufen" im Footer zur
+    Widerrufsfunktion nach § 356a BGB auf https://okorn.biz/widerruf. Klein, aber farblich abgesetzt
+    (OKorn-Gold mit Rahmen, volle Deckkraft, wie der Footer-Link auf okorn.biz): § 356a Abs. 1 S. 3 BGB
+    verlangt „hervorgehoben platziert“, ein grauer, unauffaelliger Footer-Link wurde 2026 abgemahnt.
+    Steht ueber der DocuSeal-Attribution. Gerendert aus submit_form/show (Signaturseite und Abschluss im
+    Formular), submit_form/completed, submissions_preview/completed und start_form/completed. Hoechstens
+    einmal pro Seite. Ist der Vorgang bekannt, traegt der Link die Vertragsnummer OKV-<Vorgangs-ID> als
+    Vorbelegung. Ziel-URL per ENV OKORN_WIDERRUF_URL aenderbar. Neuer Tab, ohne Referrer (Signatur-Slug
+    bleibt hier). %>
+<% unless @okorn_widerruf_ausgegeben %>
+  <% @okorn_widerruf_ausgegeben = true %>
+  <%
+    okorn_widerruf_vorgang =
+      begin
+        if defined?(@submission) && @submission.is_a?(Submission) && @submission.persisted?
+          @submission.id
+        elsif defined?(@submitter) && @submitter.is_a?(Submitter) && @submitter.persisted?
+          @submitter.submission_id
+        end
+      rescue StandardError
+        nil
+      end
+    okorn_widerruf_url = ENV.fetch('OKORN_WIDERRUF_URL', 'https://okorn.biz/widerruf')
+    okorn_widerruf_url = "#{okorn_widerruf_url}?vertrag=OKV-#{okorn_widerruf_vorgang.to_i}" if okorn_widerruf_vorgang.present?
+  %>
+  <div id="okorn_widerruf" class="text-center px-2" lang="de" style="margin-top: 12px;">
+    <a href="<%= okorn_widerruf_url %>" target="_blank" rel="noopener noreferrer" style="display: inline-block; color: #7a5f1d; border: 1px solid #9c7a27; border-radius: 6px; padding: 4px 12px; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none;">Vertrag widerrufen</a>
+  </div>
+<% end %>
