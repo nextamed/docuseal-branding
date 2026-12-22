@@ -1,4 +1,5 @@
-<%= render 'submissions/preview_tags' %>
+<% title = NormalizeSubmitFormTitle.hide_completed_page_name?(@submission) && !(current_user && current_user.account_id == @submission.account_id && can?(:read, @submission)) ? t('document') : @submission.name || @submission.template&.name %>
+<%= render 'submissions/preview_tags', title: %>
 <div class="max-w-md mx-auto px-2 mt-12 mb-4">
   <div class="space-y-6 mx-auto">
     <div class="space-y-6">
@@ -11,11 +12,11 @@
             <%= svg_icon('writing_sign', class: 'w-10 h-10') %>
           </div>
           <div>
-            <p dir="auto" class="text-lg font-bold mb-1"><%= @submission.name || @submission.template&.name %></p>
+            <p dir="auto" class="text-lg font-bold mb-1"><%= title %></p>
             <% last_submitter = @submission.submitters.completed.order(:completed_at).last %>
             <% if last_submitter %>
               <p dir="auto" class="text-sm">
-                <%= t(last_submitter.with_signature_fields? ? 'signed_on_time' : 'completed_on_time', time: l(last_submitter.completed_at.to_date, format: :long)) %>
+                <%= t(last_submitter.with_signature_fields? ? 'signed_on_time' : 'completed_on_time', time: l(last_submitter.completed_at.in_time_zone(@submission.account.timezone).to_date, format: :long)) %>
               </p>
             <% end %>
           </div>
@@ -41,7 +42,7 @@
     <% end %>
   </div>
 </div>
-<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.2.4 (in 3.3.1 unveraendert) byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
+<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.4.4 byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
 <%= render 'shared/okorn_widerruf' %>
 <div class="okorn-attribution" style="font-size: 12px; opacity: 0.6; margin-top: 10px; margin-bottom: 16px;">
 <%= render 'shared/attribution', link_path: '/start', account: @submission.account %>

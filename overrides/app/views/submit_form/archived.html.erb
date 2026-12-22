@@ -10,7 +10,7 @@
             <%= svg_icon('writing_sign', class: 'w-10 h-10') %>
           </div>
           <div dir="auto">
-            <p class="text-lg font-bold mb-1"><%= @submitter.submission.name || @submitter.submission.template&.name %></p>
+            <p class="text-lg font-bold mb-1"><%= NormalizeSubmitFormTitle.call(@submitter, current_user, current_user && current_ability, check_archived: true) %></p>
             <p class="text-sm"><%= t('form_has_been_deleted_by_html', name: @submitter.account.name) %></p>
           </div>
         </div>
@@ -18,7 +18,7 @@
     </div>
   </div>
 </div>
-<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.2.4 (in 3.3.1 unveraendert) byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
+<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.4.4 byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
 <%= render 'shared/okorn_widerruf' %>
 <div class="okorn-attribution" style="font-size: 12px; opacity: 0.6; margin-top: 10px; margin-bottom: 16px;">
 <%= render 'shared/attribution', link_path: '/start', account: @submitter.account %>

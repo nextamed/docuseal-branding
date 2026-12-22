@@ -18,17 +18,17 @@ const partial = read('shared/_okorn_widerruf.html.erb');
 const mailPartial = read('submitter_mailer/_okorn_widerruf.html.erb');
 
 // Abschlussseiten: Upstream-Datei, in die nur Zeilen mit „okorn“ eingefügt sind. Ohne diese Zeilen
-// müssen Zeilenzahl und SHA-256 DocuSeal 3.2.4 entsprechen (in 3.3.1 unverändert). Schlägt der Test an,
+// müssen Zeilenzahl und SHA-256 DocuSeal 3.4.4 entsprechen. Schlägt der Test an,
 // die Datei vom neuen Tag übernehmen und die okorn-Zeilen wieder um die Attribution legen.
 const withOkornLines = {
-  'submit_form/completed.html.erb': [55, 'f2abf7ffaaee0979409fc43d24ef544834575a473a2c0d4e179d2e279708f61a'],
-  'submissions_preview/completed.html.erb': [44, '85a860257ee1a84855fcdc72f0b906e8fba998f8787535b83004715422222aed'],
-  'start_form/completed.html.erb': [36, '7bf936c8738de91882139ae0fd5428fccbbfd9e92c74abf4633d8dbbfa8b52e1'],
+  'submit_form/completed.html.erb': [55, 'c7537b149e3b32e50dd6552d668cb4a497f2b0fe0e8c7c8a21957f39ff90377e'],
+  'submissions_preview/completed.html.erb': [45, '4a615c1c5e2103d08c987cbdeeb3a02de87ba79981dd4cebabaa3e2e5839a52b'],
+  'start_form/completed.html.erb': [36, '54be147c19ff4a24e09ec7ad576c37a7a1684a262b4e55b7c15d0e5ca1d15a4c'],
   'submit_form/awaiting.html.erb': [21, '04e045fffe4584c73a9b06b8003b504fb6280d89aeacc14440bd97b5e57a9dbd'],
-  'submit_form/declined.html.erb': [21, '5822e2b7fce08699e025641e20a6c60158abb5311304ed41853ab23d45cf55be'],
-  'submit_form/expired.html.erb': [21, '304dc2e743c503c9493ce6dcf915e89fdb73462d1fe9fd3b6c2f1c5073277757'],
-  'submit_form/delegated.html.erb': [21, '68b594d05c93d359a76a36ca320fff2bbc2de91818469f886e0594a318723e34'],
-  'submit_form/archived.html.erb': [21, '89f56cfc8e4b5f4cb2c571414a249f354079b4fa4dfc6ee29c3d0612dc71f69a'],
+  'submit_form/declined.html.erb': [21, '5f9a6407b82b5632f15d9b6ff67cbb042e3b2d6b9405951fc526954604f76821'],
+  'submit_form/expired.html.erb': [21, 'ddf8e3e6a165bfb26456571e5f36c0cce00240e4f5c00e082285fc42aba01af4'],
+  'submit_form/delegated.html.erb': [21, 'cdae5962fa59989642613e227f3f89d1be4ed7ca4ede91b69df1559046f3ebee'],
+  'submit_form/archived.html.erb': [21, 'badb8c4fde4297f717b80ebd477a084d3b6526855994bf27b877876debd4f028'],
 };
 // Mail: Upstream-Teil am Anfang unverändert, OKorn-Block angehängt.
 const appended = {
@@ -56,7 +56,10 @@ const footerPattern = account => new RegExp(
   + '\\s*</div><%# /okorn-attribution %>');
 
 test('footer: highlighted link first, untouched attribution below it, smaller and lighter', () => {
-  assert.match(read('submit_form/show.html.erb'), footerPattern('@submitter.account'));
+  // Signaturseite: Upstream blendet die Attribution seit 3.3.x in der DocuSeal-App aus. Der Widerruf-Link steht davor und bleibt auch dort.
+  const show = read('submit_form/show.html.erb');
+  assert.match(show, /render 'shared\/okorn_widerruf' %>\n\s*<% unless turbo_native_app\? %>\n/);
+  assert.match(show.replace(/\n\s*<% unless turbo_native_app\? %>(?=\n\s*<div class="okorn-attribution")/, ''), footerPattern('@submitter.account'));
   assert.match(read('submit_form/show.html.erb'), /okorn-attribution"[^>]*margin-bottom: 32px/, 'room for the mobile signature panel');
   assert.match(read('submit_form/completed.html.erb'), footerPattern('@submitter.account'));
   assert.match(read('start_form/completed.html.erb'), footerPattern('@submitter.account'));
