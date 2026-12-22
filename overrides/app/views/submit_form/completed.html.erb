@@ -1,5 +1,5 @@
 <% completed_at = @submitter.completed_at || @submitter.submission.completed_at %>
-<main class="max-w-md mx-auto px-2 mt-12 mb-4">
+<div class="max-w-md mx-auto px-2 mt-12 mb-4">
   <div class="space-y-6 mx-auto">
     <div class="space-y-6">
       <div class="flex items-center justify-center">
@@ -11,9 +11,9 @@
             <%= svg_icon('writing_sign', class: 'w-10 h-10') %>
           </div>
           <div>
-            <p dir="auto" class="text-lg font-bold mb-1"><%= @submitter.submission.name || @submitter.submission.template&.name %></p>
+            <p dir="auto" class="text-lg font-bold mb-1"><%= NormalizeSubmitFormTitle.call(@submitter, current_user, current_user && current_ability, check_two_factor: true) %></p>
             <p dir="auto" class="text-sm">
-              <%= t(@submitter.with_signature_fields? ? 'signed_on_time' : 'completed_on_time', time: l(completed_at.to_date, format: :long)) %>
+              <%= t(@submitter.with_signature_fields? ? 'signed_on_time' : 'completed_on_time', time: l(completed_at.in_time_zone(@submitter.account.timezone).to_date, format: :long)) %>
             </p>
           </div>
         </div>
@@ -51,8 +51,8 @@
       </toggle-submit>
     <% end %>
   </div>
-</main>
-<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.2.4 (in 3.3.1 unveraendert) byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
+</div>
+<%# OKorn-Override (github.com/nextamed/docuseal-branding): Upstream 3.4.4 byte-identisch bis auf die okorn-Zeilen: Widerruf-Link im Footer, darunter die unveraenderte Attribution, kleiner und heller. %>
 <%= render 'shared/okorn_widerruf' %>
 <div class="okorn-attribution" style="font-size: 12px; opacity: 0.6; margin-top: 10px; margin-bottom: 16px;">
 <%= render 'shared/attribution', link_path: '/start', account: @submitter.account %>
